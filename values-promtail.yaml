@@ -1,0 +1,12 @@
+config:
+  clients:
+    - url: http://loki:3100/loki/api/v1/push
+  snippets:
+    pipelineStages:
+      - regex:
+          expression: 'level\s*=\s*"?((?P<level>TRACE|DEBUG|INFO|WARN|ERROR|FATAL))"?(?:[, \t]|$)'
+      - regex:
+          expression: 'traceId=(?P<trace_id>[A-Fa-f0-9]{16,32})(?:[, \t]|$)'
+      - labels:
+          level:
+          trace_id:
